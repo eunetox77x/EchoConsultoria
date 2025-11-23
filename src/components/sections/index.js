@@ -1,0 +1,6 @@
+export { default as HeroSection } from './HeroSection'
+export { default as ServicesSection } from './ServicesSection'
+export { default as ChatbotSection } from './ChatbotSection'
+export { default as DifferentialsSection } from './DifferentialsSection'
+export { default as BlogSection } from './BlogSection'
+export { default as ContactSection } from './ContactSection'
