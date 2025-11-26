@@ -12,34 +12,14 @@ const HeroSection = () => {
     }
   };
 
-  const FloatingElement = ({ children, delay = 0, className = "" }) => (
+  const FloatingElement = ({ delay = 0, className = "" }) => (
     <div
-      className={`absolute ${className} opacity-20`}
+      className={`absolute ${className}`}
       style={{
-        animation: `float 6s ease-in-out infinite`,
+        animation: `float 7s ease-in-out infinite`,
         animationDelay: `${delay}s`,
       }}
-    >
-      {children}
-    </div>
-  );
-
-  const PersonCard = ({ img, name, delay = 0 }) => (
-    <div
-      className={`flex flex-col items-center bg-white dark:bg-dark-800 border border-gray-200 dark:border-dark-700 p-6 rounded-2xl shadow-xl transform transition-all duration-700 ${
-        hasBeenInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      }`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      <img
-        src={img}
-        alt={name}
-        className="w-24 h-24 rounded-full object-cover mb-4 border-4 border-primary-300 dark:border-primary-700 shadow-md"
-      />
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-        {name}
-      </h3>
-    </div>
+    />
   );
 
   return (
@@ -50,21 +30,19 @@ const HeroSection = () => {
     >
       <div className="absolute inset-0 bg-hero-pattern opacity-50" />
 
-      <FloatingElement delay={0} className="top-32 left-10 text-primary-300">
+      {/* SHAPES PEQUENOS DE FUNDO (mantive os seus) */}
+      <FloatingElement delay={0} className="top-32 left-10 opacity-20">
         <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary-200 to-primary-300" />
       </FloatingElement>
-      <FloatingElement delay={1} className="top-40 right-20 text-primary-200">
+
+      <FloatingElement delay={1} className="top-40 right-20 opacity-20">
         <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary-100 to-primary-200 rotate-45" />
       </FloatingElement>
-      <FloatingElement delay={2} className="bottom-40 left-20 text-primary-300">
-        <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary-300 to-primary-400" />
-      </FloatingElement>
-      <FloatingElement delay={1.5} className="bottom-20 right-10">
-        <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-primary-200 to-primary-300 rotate-12" />
-      </FloatingElement>
 
+      {/* CONTEÚDO */}
       <div className="section-container relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* TEXTO */}
           <div className="text-center lg:text-left">
             <div
               className={`transform transition-all duration-1000 ${
@@ -73,7 +51,7 @@ const HeroSection = () => {
                   : "opacity-0 translate-y-12"
               }`}
             >
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-sm font-medium mb-4 sm:mb-6 animate-pulse">
+              <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-sm font-medium mb-6 animate-pulse">
                 <AnimatedIcon
                   icon={<RocketIcon />}
                   size="sm"
@@ -119,37 +97,52 @@ const HeroSection = () => {
             </div>
           </div>
 
+          {/*  FORMAS GEOMÉTRICAS ABSTRATAS */}
           <div
-            className={`grid grid-cols-2 gap-6 transform transition-all duration-1000 delay-300 ${
+            className={`relative w-full flex items-center justify-center transform transition-all duration-1000 delay-300 ${
               hasBeenInView
-                ? "opacity-100 translate-y-0 scale-100"
-                : "opacity-0 translate-y-12 scale-95"
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-12"
             }`}
           >
-            <PersonCard
-              img="src/components/images/julia.jpg"
-              name="Julia Dourado"
-              delay={100}
+            {/* Forma 1 — MAIOR */}
+            <div
+              className="
+                absolute 
+                w-[380px]
+                h-[380px]
+                bg-gradient-to-br 
+                from-primary-300/50 
+                to-primary-500/40
+                rounded-[60%_40%_70%_30%/45%_55%_35%_65%]
+                blur-2xl
+                animate-[float_10s_ease-in-out_infinite]
+              "
             />
-            <PersonCard
-              img="src/components/images/miguel.jpg"
-              name="Miguel Neto"
-              delay={200}
+
+            {/* Forma 2 — MENOR */}
+            <div
+              className="
+                absolute 
+                w-[260px]
+                h-[260px]
+                bg-gradient-to-br 
+                from-primary-200/40 
+                to-primary-400/30
+                rounded-[40%_60%_35%_65%/60%_40%_70%_30%]
+                blur-xl
+                animate-[float_14s_ease-in-out_infinite]
+              "
+              style={{ animationDelay: "3s" }}
             />
-            <PersonCard
-              img="src/components/images/lorena.jpg"
-              name="Lorena"
-              delay={300}
-            />
-            <PersonCard
-              img="src/components/images/beatriz.jpg"
-              name="Beatriz"
-              delay={400}
-            />
+
+            {/* Aqui mantém a estrutura pra centralizar */}
+            <div className="relative w-[400px] h-[400px]" />
           </div>
         </div>
       </div>
 
+      {/* seta pra baixo */}
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
         <div className="w-6 h-10 border-2 border-primary-300 rounded-full flex justify-center">
           <div className="w-1 h-3 bg-primary-500 rounded-full mt-2 animate-pulse"></div>

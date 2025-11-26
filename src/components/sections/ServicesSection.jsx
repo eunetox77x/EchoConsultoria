@@ -33,7 +33,7 @@ const ServicesSection = () => {
       features: [
         "Análise de riscos",
         "Planos de contingência",
-        "Compliance financeiro",
+        "Conformidade financeiro",
       ],
       color: "from-red-500 to-red-600",
     },

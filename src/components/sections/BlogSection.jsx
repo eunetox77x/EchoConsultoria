@@ -215,7 +215,6 @@ const BlogSection = () => {
             ))}
           </div>
         </div>
-
         {/* Research Stats */}
         <div
           className={`bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-900/30 dark:to-primary-800/20 rounded-2xl p-8 md:p-12 text-center transform transition-all duration-1000 delay-600 ${
@@ -223,67 +222,53 @@ const BlogSection = () => {
               ? "opacity-100 translate-y-0"
               : "opacity-0 translate-y-8"
           }`}
-        >
-          <div className="max-w-4xl mx-auto">
-            <div className="mb-8">
-              <div className="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-700 rounded-2xl mx-auto mb-4 flex items-center justify-center">
-                <GraduationCap className="w-8 h-8 text-white" />
-              </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-                Baseado em Pesquisa Acadêmica
-              </h3>
-              <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
-                Nossos estudos e metodologias são fundamentados em rigorosa
-                pesquisa científica e análise de dados do mercado financeiro
-              </p>
-            </div>
-
-            {/* Research Stats Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="text-2xl md:text-3xl font-bold gradient-text mb-2">
-                  50+
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                  Artigos Analisados
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl md:text-3xl font-bold gradient-text mb-2">
-                  15
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                  Metodologias Estudadas
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl md:text-3xl font-bold gradient-text mb-2">
-                  100+
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                  Horas de Pesquisa
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl md:text-3xl font-bold gradient-text mb-2">
-                  3
-                </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                  Áreas de Foco
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* CTA to Full Blog */}
+        ></div>
         <div
-          className={`text-center mt-12 transform transition-all duration-1000 delay-800 ${
+          className={`bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-900/30 dark:to-primary-800/20 rounded-2xl p-8 md:p-12 text-center transform transition-all duration-1000 delay-600 ${
             hasBeenInView
               ? "opacity-100 translate-y-0"
               : "opacity-0 translate-y-8"
           }`}
-        ></div>
+        >
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+            Quem Somos
+          </h2>
+          <p className="text-lg text-gray-700 dark:text-gray-300 max-w-4xl mx-auto mb-12 leading-relaxed">
+            Somos alunos do SENAI que fundaram o Echo com o objetivo de aplicar
+            conhecimento técnico na construção de soluções sólidas para a área
+            de gestão financeira. Nosso propósito é apoiar empresas na
+            organização de processos, na prevenção de falhas e na proteção
+            financeira, oferecendo análises estruturadas e estratégias
+            confiáveis. Acreditamos que uma abordagem preventiva e bem planejada
+            é essencial para garantir segurança, continuidade e crescimento
+            sustentável aos negócios.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              {
+                nome: "Julia Dourado",
+                foto: "src/components/images/julia.jpg",
+              },
+              { nome: "Lorena", foto: "src/components/images/lorena.jpg" },
+              { nome: "Beatriz", foto: "src/components/images/beatriz.jpg" },
+              { nome: "Miguel Neto", foto: "src/components/images/miguel.jpg" },
+            ].map((pessoa, index) => (
+              <div
+                key={index}
+                className="flex flex-col items-center bg-white dark:bg-dark-800 p-6 rounded-2xl shadow-md"
+              >
+                <img
+                  src={pessoa.foto}
+                  className="w-32 h-32 rounded-full object-cover mb-4"
+                />
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200">
+                  {pessoa.nome}
+                </h3>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

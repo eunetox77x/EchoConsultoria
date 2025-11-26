@@ -11,7 +11,7 @@ const DifferentialsSection = () => {
       icon: <Rocket />,
       title: "Metodologia Inovadora",
       features: [
-        "Análises preditivas",
+        "Previsões inteligentes",
         "Dashboards em tempo real",
         "Automação de processos",
         "Relatórios personalizados",
